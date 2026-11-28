@@ -1,6 +1,6 @@
 # VDX7 egységes fejlesztési terv / Current development plan
 
-Frissítve / Updated: 2026-11-08. Egyetlen irányadó aktív terv / Sole active plan.
+Frissítve / Updated: 2026-11-28. Egyetlen irányadó aktív terv / Sole active plan.
 
 **Publikálás TELJESÜLT:** a v1.2.0 megjelent; részletek alább.
 
@@ -39,10 +39,36 @@ Unreported exhaustive measurements are not claimed PASS.
    Universal arm64/x86_64 and the macOS 11 deployment target remain unchanged.
    Ez CI/teszt-karbantartás; nem új csomagolás vagy release.
 
-No new feature/version target is assigned. Historical open ideas remain
-preserved, not automatically completed or restarted; compare them with current
-code/evidence before any new scope decision. Új funkció/verzió külön döntés;
-a régi nyitott ötleteket nem töröljük és nem jelöljük automatikusan késznek.
+5. **Dokumentációs pontosítás mainben (#205).** A két kézikönyv a végleges
+   v1.2.0 tesztadatokat közli. Both guides reflect final v1.2.0 acceptance.
+
+## Stabilitási ellenőrzés / Stability validation
+
+A v1.2.1 egy lehetséges javítókiadás. A kiadásról reprodukált hibák és
+ellenőrzött javítások alapján döntünk. A felület, a Classic/Clean hangkarakter
+és a meglévő projektek kompatibilitása a vizsgálat alapja.
+
+v1.2.1 is a possible maintenance release. A release decision depends on
+reproduced defects and verified fixes. Preserve the UI, Classic/Clean sound
+character and compatibility with existing projects.
+
+| Sorrend / Order | Próba / Scenario | Elvárt eredmény / Expected result |
+| --- | --- | --- |
+| 1 | Külön REAPER tesztprojekt v1.2.0 VST3-mal, két példánnyal, Classic és Clean móddal, módosított hangszínnel, importált bankkal és automatizálással. Mentés, a host teljes bezárása, újranyitás. / Save a disposable REAPER project with two v1.2.0 VST3 instances, Classic and Clean, an edited voice, imported bank and automation. Quit and reopen the host. | Mindkét példány megőrzi saját hangját, módját, bankját és automatizálását. / Each instance retains its sound, mode, bank and automation. |
+| 2 | A tesztprojekt másolatában eltűnt importált bankfájl, illetve hiányzó, majd helyreállított eredeti v1.8 ROM. / In a copy, remove the test bank source and exercise missing-ROM recovery with original v1.8. | A mentett hang és bank megmarad, a megfelelő ROM betöltésével a projekt helyreáll. / The saved voice and bank survive, and the matching ROM restores the project. |
+| 3 | Sustain, stop és újraindítás, ciklusugrás, valós idejű és offline render, végül többpéldányos hosszú futás. / Exercise sustain, stop and restart, loop jumps, real-time and offline rendering, then an extended run with multiple instances. | Nincs beragadt hang, ismételhető kimaradás vagy fagyás. / No stuck notes, reproducible dropouts or hangs. |
+
+Állapot: a fenti hostpróbák ebben a körben még nem futottak. Hibánál rögzítsd
+a build azonosítóját, a hostot, az operációs rendszert, a mintavételt, a
+pufferméretet és a reprodukció lépéseit. Ismételd meg v1.2.0-val és az aktuális
+main builddel. Igazolt javításhoz adj célzott regressziós esetet, majd ellenőrizd
+a végleges csomagokat mindkét platformon a publikálási döntés előtt.
+
+Status: the host scenarios above have yet to run in this round. For a failure,
+record the build identity, host, OS, sample rate, buffer size and reproduction
+steps. Repeat with published v1.2.0 and the current main build. Add a focused
+regression case for a confirmed fix and validate the final packages on both
+platforms before a publication decision.
 
 ## Állandó korlátok / Standing boundaries
 
