@@ -1,6 +1,6 @@
 # VDX7 egységes fejlesztési terv / Current development plan
 
-Frissítve / Updated: 2026-11-28. Egyetlen irányadó aktív terv / Sole active plan.
+Frissítve / Updated: 2026-12-23. Egyetlen irányadó aktív terv / Sole active plan.
 
 **Publikálás TELJESÜLT:** a v1.2.0 megjelent; részletek alább.
 
@@ -41,6 +41,12 @@ Unreported exhaustive measurements are not claimed PASS.
 
 5. **Dokumentációs pontosítás mainben (#205).** A két kézikönyv a végleges
    v1.2.0 tesztadatokat közli. Both guides reflect final v1.2.0 acceptance.
+
+6. **ROM útmutatás / ROM guidance ([#207](https://github.com/RobCZart82/VDX7-JUCE/issues/207)).**
+   A fájlválasztó és a betöltési hibák jelzik a támogatott v1.8 verziót.
+   A betöltési feltételek változatlanok. The chooser and error messages
+   identify the supported firmware. Added bank-size and recovery guidance
+   assertions. Manual host verification pending.
 
 ## Stabilitási ellenőrzés / Stability validation
 

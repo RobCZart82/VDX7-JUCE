@@ -1531,7 +1531,7 @@ void VDX7AudioProcessorEditor::showPerformance(bool visible)
 void VDX7AudioProcessorEditor::chooseRom()
 {
     chooser_ = std::make_unique<juce::FileChooser>(
-        "Select DX7 Mk I firmware",
+        "Select original Yamaha DX7 Mk I v1.8 firmware",
         processor_.getSuggestedRomFolder(),
         "*.bin;*.BIN;*.obj;*.OBJ");
 
