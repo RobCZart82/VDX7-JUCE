@@ -1,6 +1,6 @@
 # VDX7 egységes fejlesztési terv / Current development plan
 
-Frissítve / Updated: 2026-11-28. Egyetlen irányadó aktív terv / Sole active plan.
+Frissítve / Updated: 2026-12-23. Egyetlen irányadó aktív terv / Sole active plan.
 
 **Publikálás TELJESÜLT:** a v1.2.0 megjelent; részletek alább.
 
@@ -41,6 +41,52 @@ Unreported exhaustive measurements are not claimed PASS.
 
 5. **Dokumentációs pontosítás mainben (#205).** A két kézikönyv a végleges
    v1.2.0 tesztadatokat közli. Both guides reflect final v1.2.0 acceptance.
+
+6. **ROM útmutatás / ROM guidance ([#207](https://github.com/RobCZart82/VDX7-JUCE/issues/207)).**
+   A fájlválasztó és a betöltési hibák jelzik a támogatott v1.8 verziót.
+   A betöltési feltételek változatlanok. The chooser and error messages
+   identify the supported firmware. Added bank-size and recovery guidance
+   assertions. Manual host verification pending.
+
+## Fejlesztési napló / Development log
+
+**2026-12-23 · [712ca2e](https://github.com/RobCZart82/VDX7-JUCE/commit/712ca2e)** —
+A #206 stabilitási tervét hat lépésbe rendeztük. A [#207](https://github.com/RobCZart82/VDX7-JUCE/issues/207)
+bejelentője szerint a megfelelő ROM-mal megszólalt a hangszer. Mindkét
+kézikönyvben pontosítottuk a hibaelhárítást. Pluginhibát nem igazoltunk.
+
+The reporter restored sound by using the correct ROM. Both guides now explain
+what to check. The six steps below extend #206. No DSP or dependency changed.
+
+## Fejlesztési sorrend / Development priorities
+
+A vizsgálatok ebben a körben még nem futottak / NOT RUN in this round.
+
+1. **Firmware-diagnosztika / Firmware diagnostics.** Hasonlítsd össze a hiányzó,
+   érvénytelen és eredeti v1.8 ROM esetét. Az útmutatás elkészült ezen az ágon.
+   Ellenőrizd a kijelzett útmutatást
+   és elutasításkor a korábbi állapot megőrzését. / Check missing, invalid
+   and original v1.8 inputs. Verify recovery guidance and unchanged state on
+   rejection. File size alone cannot identify a firmware version.
+2. **Első hang / First note.** Programváltás után ugyanabban a blokkban,
+   majd a következőben indíts egyetlen hangot. / Compare each case with a
+   delayed Note On and a silent control in both modes. Verify onset and the
+   intended patch without a second key press.
+3. **Tartós terhelés / Extended playback.** Futtass több példányt eltérő
+   pufferméretekkel és mintavételekkel. / Record duration, instance count,
+   sample rate, buffer size and any dropouts or stuck notes per run.
+4. **Projekt és render / Recall and render.** Az alábbi REAPER-próbákkal
+   ellenőrizd mindkét módot. / Compare real-time and offline renders before
+   and after reopening. Check for missing notes, mode changes and lost edits.
+5. **Külön SIMD-kísérlet / Separate SIMD experiment.** Mérd a jelenlegi
+   motort és a [Retromulator új megoldását](https://github.com/reales/retromulator/commit/aee73f1b8bf29124173fb305f1f35923495c8849)
+   azonos v1.8 firmware-rel, MIDI-vel és hangszínnel. / Compare CPU time and
+   audio output on x64 and Apple Silicon in both modes. Keep the firmware
+   path fixed. This optional benchmark is independent of the patch release.
+6. **Javítási döntés / Maintenance decision.** Reprodukált hibához előbb
+   hibát kimutató teszt, majd javítás és újramérés kell. / Record the failing
+   case and passing fix, then review Windows and macOS results before deciding
+   whether v1.2.1 is warranted.
 
 ## Stabilitási ellenőrzés / Stability validation
 

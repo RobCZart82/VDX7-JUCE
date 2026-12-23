@@ -50,10 +50,19 @@ static void testInvalidCombinedRomDiagnostic()
     require(!missing.getFile().exists(), "missing fixture is absent");
     error = "stale error";
     require(!processor->loadRomFromFile(missing.getFile(), &error)
-        && error.contains("Could not read ROM file") && !error.contains("Bank"),
+        && error.contains("Could not read ROM file") && error.contains("DX7 Mk I v1.8") && !error.contains("Bank"),
         "missing file replaces stale semantic diagnostic with read error");
     require(!error.contains(missing.getFile().getFullPathName()), "read error omits personal path");
 
+    for (const auto size : {VDX7Engine::kFactoryVoicesSize, std::size_t(4104)})
+    {
+        bytes.assign(size, 0);
+        require(fixture.getFile().replaceWithData(bytes.data(), bytes.size()), "write bank-sized fixture");
+        require(!processor->loadRomFromFile(fixture.getFile(), &error)
+            && error.contains("Invalid ROM size") && error.contains("DX7 Mk I v1.8")
+            && error.contains("voice bank") && !processor->isRomLoaded(),
+            "bank-sized input explains the firmware requirement without identifying the file");
+    }
     bytes.assign(1, 0);
     require(fixture.getFile().replaceWithData(bytes.data(), bytes.size()), "write wrong-size fixture");
     require(!processor->loadRomFromFile(fixture.getFile(), &error)
@@ -72,7 +81,7 @@ static void testInvalidCombinedRomDiagnostic()
         bytes.assign(VDX7Engine::kFirmwareSize, fill);
         require(fixture.getFile().replaceWithData(bytes.data(), bytes.size()), "write blank firmware fixture");
         require(!processor->loadRomFromFile(fixture.getFile(), &error)
-            && error == "ROM firmware was rejected by the engine." && !processor->isRomLoaded(),
+            && error.contains("rejected") && error.contains("DX7 Mk I v1.8") && !processor->isRomLoaded(),
             "processor exposes blank firmware rejection rather than success or size error");
     }
     bytes.assign(VDX7Engine::kFirmwareSize, 0);
@@ -81,7 +90,7 @@ static void testInvalidCombinedRomDiagnostic()
     bytes[bytes.size() - 1] = 0xff;
     require(fixture.getFile().replaceWithData(bytes.data(), bytes.size()), "write invalid reset-vector fixture");
     require(!processor->loadRomFromFile(fixture.getFile(), &error)
-        && error == "ROM firmware was rejected by the engine." && !processor->isRomLoaded(),
+        && error.contains("rejected") && error.contains("DX7 Mk I v1.8") && !processor->isRomLoaded(),
         "processor exposes reset-vector rejection before boot");
 }
 
