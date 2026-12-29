@@ -1728,7 +1728,11 @@ bool VDX7AudioProcessor::loadRomData(const juce::File& file, const std::vector<u
     // its independent admission check for direct callers.
     if (rom.size() != VDX7Engine::kFirmwareSize && rom.size() != VDX7Engine::kCombinedRomSize)
     {
-        if (error) *error = "Invalid ROM size: expected 16384-byte firmware or 49152-byte combined image.";
+        if (error)
+        {
+            *error = "Invalid ROM size: expected 16384-byte firmware or 49152-byte combined image. ";
+            *error << vdx7FirmwareHint << " A voice bank alone cannot replace firmware.";
+        }
         return false;
     }
     if (rom.size() == VDX7Engine::kCombinedRomSize)
@@ -1898,10 +1902,14 @@ bool VDX7AudioProcessor::loadRomForProject(const juce::File& file, juce::String*
     std::vector<uint8_t> data;
     if (!readFile(file, VDX7Engine::kCombinedRomSize, data))
     {
-        if (error != nullptr) *error = file.existsAsFile()
-            && file.getSize() > static_cast<juce::int64>(VDX7Engine::kCombinedRomSize)
-            ? "ROM exceeds the 49152-byte limit; expected 16384-byte firmware or 49152-byte combined image."
-            : "Could not read ROM file (missing, unreadable or changed during reading).";
+        if (error != nullptr)
+        {
+            *error = file.existsAsFile()
+                && file.getSize() > static_cast<juce::int64>(VDX7Engine::kCombinedRomSize)
+                ? "ROM exceeds the 49152-byte limit. "
+                : "Could not read ROM file (missing, unreadable or changed during reading). ";
+            *error << vdx7FirmwareHint;
+        }
         return false;
     }
     return loadRomData(file, data, error, expectedProjectRevision);

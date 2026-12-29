@@ -20,10 +20,12 @@ int main(int argc, char** argv)
         require(vdx7RomLoadMessage(diagnostic).find("Invalid ROM input") != std::string::npos,
             "input category message");
         diagnostic.code = Code::firmwareRejected;
-        require(vdx7RomLoadMessage(diagnostic) == "ROM firmware was rejected by the engine.",
+        require(vdx7RomLoadMessage(diagnostic).starts_with("ROM firmware was rejected")
+            && vdx7RomLoadMessage(diagnostic).find("DX7 Mk I v1.8") != std::string::npos,
             "firmware rejection is not reported as wrong size");
         diagnostic.code = Code::bootFailed;
-        require(vdx7RomLoadMessage(diagnostic) == "ROM firmware could not be started by the engine.",
+        require(vdx7RomLoadMessage(diagnostic).starts_with("ROM firmware could not be started")
+            && vdx7RomLoadMessage(diagnostic).find("DX7 Mk I v1.8") != std::string::npos,
             "boot failure is not reported as malformed factory data");
         std::vector<uint8_t> image(VDX7Engine::kCombinedRomSize, 0);
         for (int slot : {0, 31, 32, 255})

@@ -65,7 +65,9 @@ oldaláról szerezted-e be. A figyelmeztetés megszüntetésére ne kapcsold ki 
 rendszer védelmét; kövesd az operációs rendszer dokumentált alkalmazás-
 jóváhagyási folyamatát.
 
-Ha nincs hang, ellenőrizd a firmware állapotát, a MIDI útvonalát, a sáv monitorozását és az OUTPUT hangerőt. Kerüld a párhuzamos VDX7-példányokat a felhasználói és rendszerszintű pluginmappákban.
+Ha nincs hang, először ellenőrizd, hogy az eredeti Yamaha DX7 Mk I v1.8 firmware-t töltötted-e be a LOAD ROM gombbal. A fájl mérete önmagában nem igazolja a verziót. A LOAD SYX gombbal betöltött hangszínbank nem helyettesíti a firmware-t.
+
+Ha továbbra sincs hang, ellenőrizd a MIDI útvonalát, a sáv monitorozását és az OUTPUT hangerőt. Kerüld a párhuzamos VDX7-példányokat a felhasználói és rendszerszintű pluginmappákban.
 
 ## 3. Firmware és bankok
 

@@ -61,7 +61,9 @@ If the OS warns about the missing publisher signature, verify that the package
 came from the project's official GitHub page. Do not disable system-wide
 protections; follow the OS's documented per-app approval process instead.
 
-If there is no sound, check firmware status, MIDI routing, track monitoring and the OUTPUT volume. Avoid duplicate VDX7 installations in user/system plug-in folders.
+If there is no sound, first check that you loaded the original Yamaha DX7 Mk I v1.8 firmware with LOAD ROM. File size alone cannot confirm the version. A voice bank loaded with LOAD SYX cannot replace the firmware.
+
+If the instrument is still silent, check MIDI routing, track monitoring and the OUTPUT volume. Avoid duplicate VDX7 installations in user/system plug-in folders.
 
 ## 3. Firmware and banks
 
