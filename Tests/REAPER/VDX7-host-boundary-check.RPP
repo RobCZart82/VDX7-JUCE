@@ -1,0 +1,25 @@
+<REAPER_PROJECT 0.1 "7.82" 0
+  TEMPO 136 4 4
+  <TRACK
+    NAME "VDX7 1"
+    VOLPAN 0.1 0 -1 -1 1
+    <ITEM
+      POSITION 0
+      LENGTH 14.11764705882353
+      LOOP 0
+      <SOURCE MIDI
+        HASDATA 1 480 QN
+        E 0 b0 40 7f
+        E 120 90 00 64
+        E 840 90 3c 64
+        E 960 80 3c 00
+        E 960 90 00 00
+        E 5760 b0 40 00
+        E 960 90 48 64
+        E 1920 80 48 00
+        E 3840 b0 00 00
+        E 0 b0 7b 00
+      >
+    >
+  >
+>
