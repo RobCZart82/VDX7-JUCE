@@ -1,5 +1,7 @@
 # Validation report index
 
+[REAPER test templates / REAPER tesztsablonok](../../Tests/REAPER/README.md)
+
 These reports retain dated evidence for specific commits, packages and test scopes.
 They are not competing development plans. A historical PASS is not a fresh candidate PASS;
 unexecuted tests remain NOT RUN / DEFERRED. No report was deleted during consolidation.
